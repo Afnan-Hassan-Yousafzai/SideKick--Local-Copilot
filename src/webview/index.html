@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SideKick Premium Chat</title>
+    <style>
+    /* CSS PLACEHOLDER - WILL BE REPLACED BY EXTENSION */
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-left">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+            <span>Active File</span>
+        </div>
+        <div class="file-chip" id="current-file">
+            <span id="file-name-text">No file active</span>
+        </div>
+    </div>
+
+    <div class="chat-container" id="chat-container">
+        <!-- Will be dynamically populated by main.js -->
+    </div>
+    
+    <div class="loading-wrapper" id="loading-indicator">
+        <div class="neon-spinner"></div>
+        <span class="loading-text">SideKick is thinking...</span>
+    </div>
+
+    <div class="input-container">
+        <div class="input-actions">
+            <!-- Clear Chat Button MOVED HERE -->
+            <button id="clear-chat-btn" title="Clear Chat History">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="3 6 5 6 21 6"></polyline>
+                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                </svg>
+                Clear Context
+            </button>
+        </div>
+        <div class="input-box">
+            <textarea id="message-input" rows="1" placeholder="Ask anything about your code..."></textarea>
+            <button id="send-btn" title="Send Message">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+            </button>
+        </div>
+        <div class="input-footer">SideKick runs locally. Your code stays private.</div>
+    </div>
+
+    <script>
+    /* JS PLACEHOLDER - WILL BE REPLACED BY EXTENSION */
+    </script>
+</body>
+</html>

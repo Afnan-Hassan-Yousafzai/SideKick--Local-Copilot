@@ -1,0 +1,101 @@
+{
+"name": "sidekick",
+"displayName": "SideKick",
+"description": "A Local Copilot which run on local AI models and provide code snippits and chat.",
+"version": "0.0.1",
+"engines": {
+"vscode": "^1.125.0"
+},
+"categories": [
+"Other"
+],
+"activationEvents": [
+"onStartupFinished"
+],
+"main": "./out/extension.js",
+"contributes": {
+"commands": [
+{
+"command": "sidekick.start",
+"title": "SideKick: Start Assistant"
+}
+],
+"keybindings": [
+{
+"command": "editor.action.inlineSuggest.trigger",
+"key": "alt+/",
+"when": "editorTextFocus"
+}
+],
+"configuration": {
+"title": "SideKick Settings",
+"properties": {
+"sidekick.apiUrl": {
+"type": "string",
+"default": "http://localhost:11434/v1/chat/completions",
+"description": "API Endpoint URL (e.g., Ollama: port 11434)"
+},
+"sidekick.modelName": {
+"type": "string",
+"default": "qwen2.5-coder:1.5b",
+"description": "The name of the AI model you want to use."
+},
+"sidekick.maxTokens": {
+"type": "number",
+"default": 300,
+"description": "The maximum number of tokens SideKick can send."
+},
+"sidekick.autoLoadOnStartup": {
+"type": "boolean",
+"default": true,
+"description": "Automatically load the AI model into RAM when VS Code starts."
+},
+"sidekick.manualTriggerOnly": {
+"type": "boolean",
+"default": false,
+"description": "Tick this to only show suggestions when you press Alt + / . If unticked, suggestions appear automatically as you type."
+}
+}
+},
+"viewsContainers": {
+"activitybar": [
+{
+"id": "sidekick-sidebar",
+"title": "SideKick",
+"icon": "$(hubot)"
+}
+]
+},
+"views": {
+"sidekick-sidebar": [
+{
+"type": "webview",
+"id": "sidekick.chatView",
+"name": "Chat"
+}
+]
+}
+},
+"scripts": {
+"vscode:prepublish": "npm run compile",
+"compile": "tsc -p ./",
+"watch": "tsc -watch -p ./",
+"pretest": "npm run compile && npm run lint",
+"lint": "eslint src",
+"test": "vscode-test"
+},
+"devDependencies": {
+"@types/vscode": "^1.125.0",
+"@types/mocha": "^10.0.10",
+"@types/node": "24.x",
+"typescript-eslint": "^8.61.1",
+"eslint": "^10.5.0",
+"typescript": "^6.0.3",
+"@vscode/test-cli": "^0.0.15",
+"@vscode/test-electron": "^3.0.0"
+},
+"overrides": {
+"diff": "^8.0.4",
+"serialize-javascript": "^7.0.6"
+}
+}
