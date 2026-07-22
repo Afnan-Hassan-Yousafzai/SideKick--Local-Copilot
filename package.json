@@ -1,7 +1,7 @@
 {
-"name": "sidekick",
-"displayName": "SideKick",
-"description": "A Local Copilot which run on local AI models and provide code snippits and chat.",
+"name": "synapse",
+"displayName": "Synapse",
+"description": "A local AI coding assistant that runs on local models and helps with code review, fixes, and chat.",
 "version": "0.0.1",
 "engines": {
 "vscode": "^1.125.0"
@@ -17,7 +17,11 @@
 "commands": [
 {
 "command": "sidekick.start",
-"title": "SideKick: Start Assistant"
+"title": "Synapse: Start Assistant"
+},
+{
+"command": "sidekick.solveIssue",
+"title": "Synapse: Solve with Synapse"
 }
 ],
 "keybindings": [
@@ -28,7 +32,7 @@
 }
 ],
 "configuration": {
-"title": "SideKick Settings",
+"title": "Synapse Settings",
 "properties": {
 "sidekick.apiUrl": {
 "type": "string",
@@ -61,8 +65,8 @@
 "activitybar": [
 {
 "id": "sidekick-sidebar",
-"title": "SideKick",
-"icon": "$(hubot)"
+"title": "Synapse",
+"icon": "$(rocket)"
 }
 ]
 },
