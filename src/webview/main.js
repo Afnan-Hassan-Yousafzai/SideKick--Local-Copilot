@@ -14,7 +14,7 @@ function getSelectedTaskMode() {
 }
 
 function closeTaskModeMenu() {
-    if (!taskModeOptions || !taskModeSelect) return;
+    if (!taskModeOptions || !taskModeSelect) {return;}
     taskModeOptions.hidden = true;
     taskModeSelect.setAttribute('aria-expanded', 'false');
 }
@@ -28,7 +28,7 @@ if (taskModeSelect && taskModeOptions) {
 
     taskModeOptions.addEventListener('click', (event) => {
         const option = event.target.closest('[data-mode]');
-        if (!option) return;
+        if (!option) {return;}
 
         selectedTaskMode = option.dataset.mode || 'general';
         taskModeSelect.textContent = option.textContent || 'General';
@@ -36,11 +36,11 @@ if (taskModeSelect && taskModeOptions) {
     });
 
     document.addEventListener('click', (event) => {
-        if (!event.target.closest('.mode-menu')) closeTaskModeMenu();
+        if (!event.target.closest('.mode-menu')) {closeTaskModeMenu();}
     });
 
     document.addEventListener('keydown', (event) => {
-        if (event.key === 'Escape') closeTaskModeMenu();
+        if (event.key === 'Escape') {closeTaskModeMenu();}
     });
 }
 
@@ -73,8 +73,8 @@ const premiumWelcomeHTML = `
             <path d="M42 35l3 3" />
         </svg>
         <h2 class="welcome-title">Hi! I'm Synapse</h2>
-        <p class="welcome-subtitle">Your local AI coding partner. What would you like to build?</p>
-        
+        <p class="welcome-subtitle">Ask about the active file or type @ to include another file.</p>
+
         <div class="suggestion-chips">
             <button class="chip" data-prompt="Explain the current file code in simple terms">💡 Explain Code</button>
             <button class="chip" data-prompt="Find bugs or errors in this code">🐛 Find Bugs</button>
@@ -90,13 +90,13 @@ window.addEventListener('load', () => {
 
 function renderMentions() {
     mentionsContainer.innerHTML = '';
-    
+
     if (currentActiveFileName) {
         const autoPill = document.createElement('div');
         autoPill.className = 'mention-pill auto-active';
         autoPill.innerHTML = `
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
-            ${currentActiveFileName} <span style="opacity: 0.5; font-size: 10px; margin-left: 4px;">(Auto)</span>
+            ${escapeHtml(currentActiveFileName)} <span style="opacity: 0.5; font-size: 10px; margin-left: 4px;">(Auto)</span>
         `;
         mentionsContainer.appendChild(autoPill);
     }
@@ -106,7 +106,7 @@ function renderMentions() {
         pill.className = 'mention-pill';
         pill.innerHTML = `
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path><polyline points="13 2 13 9 20 9"></polyline></svg>
-            ${file.split('/').pop()}
+            ${escapeHtml(file.split('/').pop())}
             <span class="remove-mention" data-index="${index}">×</span>
         `;
         mentionsContainer.appendChild(pill);
@@ -124,7 +124,7 @@ function renderMentions() {
 function renderMentionPopup(filterText) {
     mentionPopup.innerHTML = '';
     const filteredFiles = workspaceFiles.filter(f => f.toLowerCase().includes(filterText.toLowerCase())).slice(0, 10);
-    
+
     if (filteredFiles.length === 0) {
         mentionPopup.style.display = 'none';
         return;
@@ -133,11 +133,11 @@ function renderMentionPopup(filterText) {
     filteredFiles.forEach((file, index) => {
         const item = document.createElement('div');
         item.className = 'mention-item' + (index === popupSelectedIndex ? ' selected' : '');
-        item.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path></svg> ${file}`;
+        item.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path></svg> ${escapeHtml(file)}`;
         item.onclick = () => { selectMention(file); };
         mentionPopup.appendChild(item);
     });
-    
+
     mentionPopup.style.display = 'block';
 }
 
@@ -149,7 +149,7 @@ function selectMention(file) {
     mentionPopup.style.display = 'none';
     const text = messageInput.value;
     const lastAt = text.lastIndexOf('@');
-    if (lastAt !== -1) messageInput.value = text.substring(0, lastAt);
+    if (lastAt !== -1) {messageInput.value = text.substring(0, lastAt);}
     messageInput.focus();
 }
 
@@ -177,9 +177,9 @@ messageInput.addEventListener('keydown', function(e) {
             e.preventDefault();
             const textAfterAt = messageInput.value.substring(messageInput.value.lastIndexOf('@') + 1);
             const filteredFiles = workspaceFiles.filter(f => f.toLowerCase().includes(textAfterAt.toLowerCase())).slice(0, 10);
-            if (filteredFiles[popupSelectedIndex]) selectMention(filteredFiles[popupSelectedIndex]);
+            if (filteredFiles[popupSelectedIndex]) {selectMention(filteredFiles[popupSelectedIndex]);}
         }
-        else if (e.key === 'Escape') mentionPopup.style.display = 'none';
+        else if (e.key === 'Escape') {mentionPopup.style.display = 'none';}
     } else if (e.key === 'Enter' && !e.shiftKey) {
         e.preventDefault();
         sendMessage();
@@ -257,7 +257,7 @@ function removeStreamingMessage() {
 
 function sendMessage() {
     const text = messageInput.value.trim();
-    if (!text && selectedMentions.length === 0) return;
+    if (!text && selectedMentions.length === 0) {return;}
 
     document.getElementById('welcome-message')?.style.setProperty('display', 'none');
 
@@ -275,6 +275,7 @@ function sendMessage() {
     vscode.postMessage({
         command: 'sendMessage',
         text: text,
+        displayText,
         mentions: selectedMentions,
         mode: getSelectedTaskMode()
     });
@@ -294,11 +295,11 @@ function formatMessageContent(text) {
     let lastIndex = 0; let match;
     while ((match = codeBlockRegex.exec(text)) !== null) {
         const before = text.slice(lastIndex, match.index);
-        if (before) parts.push(escapeHtml(before).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\*(.+?)\*/g, '<em>$1</em>').replace(/\n/g, '<br>'));
+        if (before) {parts.push(escapeHtml(before).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\*(.+?)\*/g, '<em>$1</em>').replace(/\n/g, '<br>'));}
         parts.push(`<pre class="message-code-block"><code>${escapeHtml(match[1])}</code></pre>`);
         lastIndex = match.index + match[0].length;
     }
-    if (lastIndex < text.length) parts.push(escapeHtml(text.slice(lastIndex)).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\*(.+?)\*/g, '<em>$1</em>').replace(/\n/g, '<br>'));
+    if (lastIndex < text.length) {parts.push(escapeHtml(text.slice(lastIndex)).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\*(.+?)\*/g, '<em>$1</em>').replace(/\n/g, '<br>'));}
     return parts.join('');
 }
 
@@ -324,14 +325,22 @@ window.addEventListener('message', event => {
             break;
         case 'streamChunk': updateStreamingMessage(message.text); break;
         case 'streamDone':
-            loadingIndicator.style.display = 'none';
+
             removeTypingIndicator();
             updateStreamingMessage(message.text);
             break;
+        case 'codeApplied': {
+            const btn = document.getElementById(message.id);
+            if (btn) {
+                btn.disabled = !!message.success;
+                btn.textContent = message.success ? 'Applied' : 'Retry';
+            }
+            break;
+        }
         case 'codeSuggestion':
-            loadingIndicator.style.display = 'none';
+
             removeTypingIndicator();
-            showCodeSuggestion(message.code, message.index, message.filepath); // ✨ UPDATE: Filepath receive kiya
+            showCodeSuggestion(message.code, message.index, message.filepath);
             break;
         case 'updateActiveFile':
             currentActiveFileName = message.fileName || '';
@@ -349,13 +358,13 @@ window.addEventListener('message', event => {
         case 'loadHistory':
             removeTypingIndicator();
             if (message.history && message.history.length > 0) {
-                chatContainer.innerHTML = ''; 
+                chatContainer.innerHTML = '';
                 message.history.forEach(msg => {
-                    let displayContent = msg.content;
+                    let displayContent = msg.displayContent || msg.content;
                     if (msg.role === 'user') { displayContent = displayContent.split('\n\n[CONTEXT:')[0]; appendMessage(displayContent, 'user-message'); }
-                    else if (msg.role === 'assistant') appendMessage(displayContent, 'ai-message');
+                    else if (msg.role === 'assistant') {appendMessage(displayContent, 'ai-message');}
                 });
-            } else chatContainer.innerHTML = premiumWelcomeHTML;
+            } else {chatContainer.innerHTML = premiumWelcomeHTML;}
             break;
         case 'workspaceFiles': workspaceFiles = message.files || []; break;
     }
@@ -365,25 +374,25 @@ window.addEventListener('message', event => {
 function showCodeSuggestion(code, index, filepath) {
     const suggestContainer = document.createElement('div');
     suggestContainer.className = 'message ai-message code-suggestion-container';
-    
-    // ✨ UPDATE: Title mein file ka naam show hoga (e.g. Code Suggestion 1 — student.java)
-    const titleText = filepath 
-        ? `Code Suggestion ${index + 1} <span style="opacity:0.6; font-weight:normal; margin-left:8px; font-family:monospace;">— ${filepath}</span>` 
+
+
+    const titleText = filepath
+        ? `Code Suggestion ${index + 1} <span style="opacity:0.6; font-weight:normal; margin-left:8px; font-family:monospace;">— ${escapeHtml(filepath)}</span>`
         : `Code Suggestion ${index + 1}`;
 
     const header = document.createElement('div');
     header.className = 'code-suggestion-header';
     header.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg> ${titleText}`;
     suggestContainer.appendChild(header);
-    
+
     const diffContainer = document.createElement('div');
     diffContainer.className = 'code-diff';
-    
+
     const lines = code.split('\n');
     lines.forEach(line => {
         const lineDiv = document.createElement('div');
         lineDiv.className = 'diff-line';
-        
+
         if (line.trim().startsWith('-')) {
             lineDiv.classList.add('removed');
             lineDiv.textContent = line.substring(1);
@@ -399,38 +408,40 @@ function showCodeSuggestion(code, index, filepath) {
         }
         diffContainer.appendChild(lineDiv);
     });
-    
+
     suggestContainer.appendChild(diffContainer);
-    
+
     const actionContainer = document.createElement('div');
     actionContainer.className = 'code-suggestion-actions';
-    
+
     const applyBtn = document.createElement('button');
     applyBtn.className = 'apply-btn';
     applyBtn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg> Accept';
+    applyBtn.id = 'apply-' + crypto.randomUUID();
     applyBtn.onclick = () => {
-        // ✨ UPDATE: Backend ko filepath bheja gaya taake auto-apply ho
+
         vscode.postMessage({
             command: 'applyCode',
+            id: applyBtn.id,
             code: code,
             index: index,
             filepath: filepath
         });
         applyBtn.disabled = true;
-        applyBtn.innerHTML = '✓ Accepted';
+        applyBtn.textContent = 'Applying…';
     };
-    
+
     const rejectBtn = document.createElement('button');
     rejectBtn.className = 'reject-btn';
     rejectBtn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg> Reject';
     rejectBtn.onclick = () => {
         suggestContainer.remove();
     };
-    
+
     actionContainer.appendChild(applyBtn);
     actionContainer.appendChild(rejectBtn);
     suggestContainer.appendChild(actionContainer);
-    
+
     chatContainer.appendChild(suggestContainer);
     chatContainer.scrollTop = chatContainer.scrollHeight;
 }
