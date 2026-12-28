@@ -1,105 +1,126 @@
 {
-"name": "synapse",
-"displayName": "Synapse",
-"description": "A local AI coding assistant that runs on local models and helps with code review, fixes, and chat.",
-"version": "0.0.1",
-"engines": {
-"vscode": "^1.125.0"
-},
-"categories": [
-"Other"
-],
-"activationEvents": [
-"onStartupFinished"
-],
-"main": "./out/extension.js",
-"contributes": {
-"commands": [
-{
-"command": "sidekick.start",
-"title": "Synapse: Start Assistant"
-},
-{
-"command": "sidekick.solveIssue",
-"title": "Synapse: Solve with Synapse"
-}
-],
-"keybindings": [
-{
-"command": "editor.action.inlineSuggest.trigger",
-"key": "alt+/",
-"when": "editorTextFocus"
-}
-],
-"configuration": {
-"title": "Synapse Settings",
-"properties": {
-"sidekick.apiUrl": {
-"type": "string",
-"default": "http://localhost:11434/v1/chat/completions",
-"description": "API Endpoint URL (e.g., Ollama: port 11434)"
-},
-"sidekick.modelName": {
-"type": "string",
-"default": "qwen2.5-coder:1.5b",
-"description": "The name of the AI model you want to use."
-},
-"sidekick.maxTokens": {
-"type": "number",
-"default": 300,
-"description": "The maximum number of tokens SideKick can send."
-},
-"sidekick.autoLoadOnStartup": {
-"type": "boolean",
-"default": true,
-"description": "Automatically load the AI model into RAM when VS Code starts."
-},
-"sidekick.manualTriggerOnly": {
-"type": "boolean",
-"default": false,
-"description": "Tick this to only show suggestions when you press Alt + / . If unticked, suggestions appear automatically as you type."
-}
-}
-},
-"viewsContainers": {
-"activitybar": [
-{
-"id": "sidekick-sidebar",
-"title": "Synapse",
-"icon": "$(rocket)"
-}
-]
-},
-"views": {
-"sidekick-sidebar": [
-{
-"type": "webview",
-"id": "sidekick.chatView",
-"name": "Chat"
-}
-]
-}
-},
-"scripts": {
-"vscode:prepublish": "npm run compile",
-"compile": "tsc -p ./",
-"watch": "tsc -watch -p ./",
-"pretest": "npm run compile && npm run lint",
-"lint": "eslint src",
-"test": "vscode-test"
-},
-"devDependencies": {
-"@types/vscode": "^1.125.0",
-"@types/mocha": "^10.0.10",
-"@types/node": "24.x",
-"typescript-eslint": "^8.61.1",
-"eslint": "^10.5.0",
-"typescript": "^6.0.3",
-"@vscode/test-cli": "^0.0.15",
-"@vscode/test-electron": "^3.0.0"
-},
-"overrides": {
-"diff": "^8.0.4",
-"serialize-javascript": "^7.0.6"
-}
+  "name": "synapse",
+  "displayName": "Synapse",
+  "description": "Chat with a local coding model, review workspace samples and propose diagnostic fixes in VS Code.",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.125.0"
+  },
+  "categories": [
+    "Machine Learning",
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "sidekick.start",
+        "title": "Synapse: Start Assistant"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "editor.action.inlineSuggest.trigger",
+        "key": "alt+/",
+        "when": "editorTextFocus"
+      }
+    ],
+    "configuration": {
+      "title": "Synapse Settings",
+      "properties": {
+        "sidekick.apiUrl": {
+          "type": "string",
+          "default": "http://localhost:11434/v1/chat/completions",
+          "description": "Chat completions endpoint. A remote URL sends prompts and code off your machine.",
+          "scope": "machine"
+        },
+        "sidekick.modelName": {
+          "type": "string",
+          "default": "qwen2.5-coder:1.5b",
+          "description": "The name of the AI model you want to use."
+        },
+        "sidekick.maxTokens": {
+          "type": "integer",
+          "default": 300,
+          "description": "Maximum output tokens for inline suggestions and diagnostic fixes.",
+          "minimum": 1
+        },
+        "sidekick.autoLoadOnStartup": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically load the AI model into RAM when VS Code starts."
+        },
+        "sidekick.manualTriggerOnly": {
+          "type": "boolean",
+          "default": false,
+          "description": "Tick this to only show suggestions when you press Alt + / . If unticked, suggestions appear automatically as you type."
+        }
+      }
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "sidekick-sidebar",
+          "title": "Synapse",
+          "icon": "$(rocket)"
+        }
+      ]
+    },
+    "views": {
+      "sidekick-sidebar": [
+        {
+          "type": "webview",
+          "id": "sidekick.chatView",
+          "name": "Chat"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src",
+    "test": "vscode-test",
+    "test:unit": "npm run compile && node --test tests/*.test.cjs"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.125.0",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "24.x",
+    "typescript-eslint": "^8.61.1",
+    "eslint": "^10.5.0",
+    "typescript": "^6.0.3",
+    "@vscode/test-cli": "^0.0.15",
+    "@vscode/test-electron": "^3.0.0"
+  },
+  "overrides": {
+    "diff": "^8.0.4",
+    "serialize-javascript": "^7.0.6"
+  },
+  "author": "Afnan Hassan",
+  "publisher": "afnan-hassan-yousafzai",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Afnan-Hassan-Yousafzai/SideKick--Local-Copilot.git"
+  },
+  "keywords": [
+    "AI",
+    "Ollama",
+    "inline completion",
+    "code review",
+    "local models"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false
+    },
+    "virtualWorkspaces": {
+      "supported": false
+    }
+  }
 }

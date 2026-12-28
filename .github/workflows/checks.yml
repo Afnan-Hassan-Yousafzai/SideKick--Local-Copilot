@@ -1,0 +1,27 @@
+name: Synapse checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: node --check src/webview/main.js
+      - run: npm run test:unit
+      - run: xvfb-run -a npm test
+      - run: npx --yes @vscode/vsce@4.1.1 package --no-dependencies --skip-license --out /tmp/synapse.vsix
+      - name: Verify packaged sidebar
+        run: |
+          for asset in index.html style.css main.js; do
+            unzip -p /tmp/synapse.vsix "extension/src/webview/$asset" | cmp - "src/webview/$asset"
+          done

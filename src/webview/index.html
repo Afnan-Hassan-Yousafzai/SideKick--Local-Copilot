@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Synapse Premium Chat</title>
-    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <title>Synapse Chat</title>
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'nonce-__NONCE__';">
     <style>
     /* CSS PLACEHOLDER - WILL BE REPLACED BY EXTENSION */
     </style>
@@ -13,7 +13,7 @@
     <!-- Background Animation -->
     <div class="neuron-bg"></div>
 
-    <div class="chat-container" id="chat-container">
+    <div role="log" aria-label="Conversation" class="chat-container" id="chat-container">
         <!-- Will be dynamically populated by main.js -->
     </div>
 
@@ -60,7 +60,7 @@
             <div id="mention-popup" class="mention-popup" style="display: none;"></div>
             
             <div class="input-box">
-                <textarea id="message-input" rows="1" placeholder="Ask anything (Type @ to attach files)"></textarea>
+                <textarea aria-label="Message Synapse" id="message-input" rows="1" placeholder="Ask anything (Type @ to attach files)"></textarea>
                 <button id="send-btn" title="Send Message">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
                 </button>
@@ -70,7 +70,7 @@
         <div class="input-footer">Synapse runs locally. Your code stays private.</div>
     </div>
 
-    <script>
+    <script nonce="__NONCE__">
     /* JS PLACEHOLDER - WILL BE REPLACED BY EXTENSION */
     </script>
 </body>
